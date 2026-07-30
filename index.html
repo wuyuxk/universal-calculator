@@ -133,7 +133,7 @@
       finally{calc.disabled=false;calc.firstElementChild.textContent="开始计算"}
     };
     document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>q.value=b.textContent);
-    q.onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key==="Enter")calc.click()};
+    q.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();calc.click()}};
     $("#clear").onclick=e=>{e.preventDefault();localStorage.removeItem("quickcalc-offline-history");loadHistory()};
     loadHistory();
   </script>
